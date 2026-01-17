@@ -13,13 +13,20 @@ export type WPPost = {
   };
   featured_media?: number;
   categories?: number[];
+  tags?: number[];
   _embedded?: {
     'wp:featuredmedia'?: WPFeaturedMedia[];
+    author?: WPAuthor[];
+    'wp:term'?: WPTerm[][];
   };
 };
 
 export type WPFeaturedMedia = {
   source_url?: string;
+  alt_text?: string;
+  caption?: {
+    rendered?: string;
+  };
   media_details?: {
     sizes?: {
       medium?: {
@@ -32,6 +39,16 @@ export type WPFeaturedMedia = {
   };
 };
 
+export type WPAuthor = {
+  name?: string;
+};
+
+export type WPTerm = {
+  id: number;
+  name?: string;
+  taxonomy?: string;
+};
+
 export type Post = {
   id: number;
   date: string;
@@ -40,5 +57,10 @@ export type Post = {
   content: string;
   link: string;
   categories: number[];
+  tags: number[];
+  tagNames: string[];
   featuredMediaUrl?: string;
+  featuredMediaCaption?: string;
+  featuredMediaAlt?: string;
+  authorName?: string;
 };

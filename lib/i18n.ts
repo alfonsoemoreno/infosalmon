@@ -13,6 +13,18 @@ const translations = {
     settingsTitle: 'Ajustes',
     languageLabel: 'Idioma del dispositivo',
     languageNote: 'El contenido depende del idioma disponible en WordPress.',
+    themeTitle: 'Tema',
+    themeSystem: 'Sistema',
+    themeLight: 'Claro',
+    themeDark: 'Oscuro',
+    fontSizeTitle: 'Tamano de letra',
+    previewText: 'Vista previa de lectura.',
+    byline: 'Por {name}',
+    filterLabel: 'Filtrado por #{tag}',
+    clearFilter: 'Quitar filtro',
+    noPostsForTag: 'No hay publicaciones con ese tag.',
+    allCategories: 'Todas',
+    categoryLabel: 'Categoria: {name}',
   },
   en: {
     homeTitle: 'News',
@@ -24,6 +36,18 @@ const translations = {
     settingsTitle: 'Settings',
     languageLabel: 'Device language',
     languageNote: 'Content depends on the language available in WordPress.',
+    themeTitle: 'Theme',
+    themeSystem: 'System',
+    themeLight: 'Light',
+    themeDark: 'Dark',
+    fontSizeTitle: 'Font size',
+    previewText: 'Reading preview.',
+    byline: 'By {name}',
+    filterLabel: 'Filtered by #{tag}',
+    clearFilter: 'Clear filter',
+    noPostsForTag: 'No posts for that tag.',
+    allCategories: 'All',
+    categoryLabel: 'Category: {name}',
   },
   pt: {
     homeTitle: 'Noticias',
@@ -35,10 +59,23 @@ const translations = {
     settingsTitle: 'Ajustes',
     languageLabel: 'Idioma do dispositivo',
     languageNote: 'O conteudo depende do idioma disponivel no WordPress.',
+    themeTitle: 'Tema',
+    themeSystem: 'Sistema',
+    themeLight: 'Claro',
+    themeDark: 'Escuro',
+    fontSizeTitle: 'Tamanho da letra',
+    previewText: 'Pre-visualizacao de leitura.',
+    byline: 'Por {name}',
+    filterLabel: 'Filtrado por #{tag}',
+    clearFilter: 'Remover filtro',
+    noPostsForTag: 'Nao ha publicacoes com essa tag.',
+    allCategories: 'Todas',
+    categoryLabel: 'Categoria: {name}',
   },
 } as const;
 
 export type TranslationKey = keyof typeof translations.es;
+type TranslationParams = Record<string, string>;
 
 const fallbackLanguage: Language = 'es';
 
@@ -50,7 +87,13 @@ export function getDeviceLanguage(): Language {
   return fallbackLanguage;
 }
 
-export function t(key: TranslationKey, language?: Language): string {
+export function t(key: TranslationKey, language?: Language, params?: TranslationParams): string {
   const lang = language ?? getDeviceLanguage();
-  return translations[lang][key] ?? translations[fallbackLanguage][key];
+  const template = translations[lang][key] ?? translations[fallbackLanguage][key];
+  if (!params) {
+    return template;
+  }
+  return Object.entries(params).reduce((acc, [paramKey, value]) => {
+    return acc.replaceAll(`{${paramKey}}`, value);
+  }, template);
 }

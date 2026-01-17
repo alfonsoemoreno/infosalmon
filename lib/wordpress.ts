@@ -1,5 +1,5 @@
 import { CONTENT_CATEGORY_IDS, POSTS_PER_PAGE, WORDPRESS_BASE_URL } from '@/constants/content';
-import type { Post, WPFeaturedMedia, WPPost } from '@/types/wordpress';
+import type { Post, WPFeaturedMedia, WPPost, WPTerm } from '@/types/wordpress';
 
 type FetchPostsParams = {
   page?: number;
@@ -23,8 +23,28 @@ const resolveFeaturedMediaUrl = (media?: WPFeaturedMedia) => {
   );
 };
 
+const resolveFeaturedMediaCaption = (media?: WPFeaturedMedia) => {
+  const caption = media?.caption?.rendered;
+  if (!caption) {
+    return undefined;
+  }
+  const normalized = stripHtml(caption);
+  return normalized.length > 0 ? normalized : undefined;
+};
+
+const extractTagNames = (terms?: WPTerm[][]) => {
+  if (!terms) {
+    return [];
+  }
+  return terms
+    .flat()
+    .filter((term) => term?.taxonomy === 'post_tag' && term?.name)
+    .map((term) => term.name as string);
+};
+
 const mapPost = (post: WPPost): Post => {
   const featuredMedia = post._embedded?.['wp:featuredmedia']?.[0];
+  const author = post._embedded?.author?.[0];
   return {
     id: post.id,
     date: post.date,
@@ -33,7 +53,12 @@ const mapPost = (post: WPPost): Post => {
     content: post.content?.rendered ?? '',
     link: post.link,
     categories: post.categories ?? [],
+    tags: post.tags ?? [],
+    tagNames: extractTagNames(post._embedded?.['wp:term']),
     featuredMediaUrl: resolveFeaturedMediaUrl(featuredMedia),
+    featuredMediaCaption: resolveFeaturedMediaCaption(featuredMedia),
+    featuredMediaAlt: featuredMedia?.alt_text,
+    authorName: author?.name,
   };
 };
 
@@ -43,7 +68,7 @@ const buildQuery = (params: FetchPostsParams) => {
   query.set('page', String(params.page ?? 1));
   query.set('_embed', 'true');
 
-  const categoryIds = params.categoryIds ?? CONTENT_CATEGORY_IDS;
+  const categoryIds = params.categoryIds ?? [];
   if (categoryIds.length > 0) {
     query.set('categories', categoryIds.join(','));
   }
