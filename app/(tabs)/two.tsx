@@ -2,12 +2,13 @@ import { Pressable, StyleSheet } from 'react-native';
 
 import { Text, View, useThemeColor } from '@/components/Themed';
 import { useColorScheme } from '@/components/useColorScheme';
-import { getDeviceLanguage, t } from '@/lib/i18n';
-import { ThemePreference, useSettings } from '@/lib/settings';
+import { t } from '@/lib/i18n';
+import { ThemePreference, useAppLanguage, useSettings } from '@/lib/settings';
 
 export default function TabTwoScreen() {
-  const language = getDeviceLanguage();
-  const { themePreference, fontScale, setThemePreference, setFontScale } = useSettings();
+  const language = useAppLanguage();
+  const { themePreference, languagePreference, fontScale, setThemePreference, setLanguagePreference, setFontScale } =
+    useSettings();
   const colorScheme = useColorScheme();
   const cardColor = useThemeColor({}, 'card');
   const mutedColor = useThemeColor({}, 'muted');
@@ -22,6 +23,13 @@ export default function TabTwoScreen() {
     { label: t('themeDark', language), value: 'dark' },
   ];
 
+  const languageOptions = [
+    { label: t('languageSystem', language), value: 'system' },
+    { label: t('languageSpanish', language), value: 'es' },
+    { label: t('languageEnglish', language), value: 'en' },
+    { label: t('languagePortuguese', language), value: 'pt' },
+  ] as const;
+
   const fontOptions = [
     { label: 'S', value: 0.9 },
     { label: 'M', value: 1 },
@@ -33,8 +41,30 @@ export default function TabTwoScreen() {
     <View style={styles.container}>
       <Text style={styles.title}>{t('settingsTitle', language)}</Text>
       <View style={[styles.card, { backgroundColor: cardColor }]}>
-        <Text style={styles.label}>{t('languageLabel', language)}</Text>
-        <Text style={styles.value}>{language.toUpperCase()}</Text>
+        <Text style={styles.label}>{t('languageTitle', language)}</Text>
+        <View style={styles.row}>
+          {languageOptions.map((option) => (
+            <Pressable
+              key={option.value}
+              onPress={() => setLanguagePreference(option.value)}
+              style={[
+                styles.chip,
+                { borderColor },
+                option.value === languagePreference && {
+                  backgroundColor: chipSelectedColor,
+                  borderColor: chipSelectedColor,
+                },
+              ]}>
+              <Text
+                style={[
+                  styles.chipText,
+                  { color: option.value === languagePreference ? selectedTextColor : textColor },
+                ]}>
+                {option.label}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
         <Text style={[styles.note, { color: mutedColor }]}>{t('languageNote', language)}</Text>
       </View>
       <View style={[styles.card, { backgroundColor: cardColor }]}>

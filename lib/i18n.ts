@@ -1,6 +1,7 @@
 import * as Localization from 'expo-localization';
 
 export type Language = 'es' | 'en' | 'pt';
+export type LanguagePreference = Language | 'system';
 
 const translations = {
   es: {
@@ -13,6 +14,11 @@ const translations = {
     settingsTitle: 'Ajustes',
     languageLabel: 'Idioma del dispositivo',
     languageNote: 'El contenido depende del idioma disponible en WordPress.',
+    languageTitle: 'Idioma',
+    languageSystem: 'Sistema',
+    languageSpanish: 'Espanol',
+    languageEnglish: 'Ingles',
+    languagePortuguese: 'Portugues',
     themeTitle: 'Tema',
     themeSystem: 'Sistema',
     themeLight: 'Claro',
@@ -36,6 +42,11 @@ const translations = {
     settingsTitle: 'Settings',
     languageLabel: 'Device language',
     languageNote: 'Content depends on the language available in WordPress.',
+    languageTitle: 'Language',
+    languageSystem: 'System',
+    languageSpanish: 'Spanish',
+    languageEnglish: 'English',
+    languagePortuguese: 'Portuguese',
     themeTitle: 'Theme',
     themeSystem: 'System',
     themeLight: 'Light',
@@ -59,6 +70,11 @@ const translations = {
     settingsTitle: 'Ajustes',
     languageLabel: 'Idioma do dispositivo',
     languageNote: 'O conteudo depende do idioma disponivel no WordPress.',
+    languageTitle: 'Idioma',
+    languageSystem: 'Sistema',
+    languageSpanish: 'Espanhol',
+    languageEnglish: 'Ingles',
+    languagePortuguese: 'Portugues',
     themeTitle: 'Tema',
     themeSystem: 'Sistema',
     themeLight: 'Claro',
@@ -85,6 +101,13 @@ export function getDeviceLanguage(): Language {
     return locale;
   }
   return fallbackLanguage;
+}
+
+export function getAppLanguage(preference?: LanguagePreference): Language {
+  if (!preference || preference === 'system') {
+    return getDeviceLanguage();
+  }
+  return preference;
 }
 
 export function t(key: TranslationKey, language?: Language, params?: TranslationParams): string {

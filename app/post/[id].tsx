@@ -5,15 +5,15 @@ import RenderHTML from 'react-native-render-html';
 
 import { Text, View, useThemeColor } from '@/components/Themed';
 import { formatDate } from '@/lib/date';
-import { getDeviceLanguage, t } from '@/lib/i18n';
-import { useSettings } from '@/lib/settings';
+import { t } from '@/lib/i18n';
+import { useAppLanguage, useSettings } from '@/lib/settings';
 import { fetchPostById } from '@/lib/wordpress';
 import type { Post } from '@/types/wordpress';
 
 export default function PostDetailScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const postId = useMemo(() => (id ? Number(id) : NaN), [id]);
-  const language = getDeviceLanguage();
+  const language = useAppLanguage();
   const { width } = useWindowDimensions();
   const { fontScale } = useSettings();
   const textColor = useThemeColor({}, 'text');

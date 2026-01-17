@@ -7,13 +7,14 @@ import { ShimmerBlock } from '@/components/Skeleton';
 import { Text, View, useThemeColor } from '@/components/Themed';
 import { useColorScheme } from '@/components/useColorScheme';
 import { CONTENT_CATEGORIES, CONTENT_CATEGORY_IDS } from '@/constants/content';
-import { getDeviceLanguage, t } from '@/lib/i18n';
+import { t } from '@/lib/i18n';
+import { useAppLanguage } from '@/lib/settings';
 import { fetchPosts } from '@/lib/wordpress';
 import type { Post } from '@/types/wordpress';
 
 export default function TabOneScreen() {
   const router = useRouter();
-  const language = getDeviceLanguage();
+  const language = useAppLanguage();
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);

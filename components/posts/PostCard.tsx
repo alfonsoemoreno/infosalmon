@@ -2,8 +2,8 @@ import { Image, Pressable, StyleSheet } from 'react-native';
 
 import { Text, View, useThemeColor } from '@/components/Themed';
 import { formatDate } from '@/lib/date';
-import { getDeviceLanguage, t } from '@/lib/i18n';
-import { useSettings } from '@/lib/settings';
+import { t } from '@/lib/i18n';
+import { useAppLanguage, useSettings } from '@/lib/settings';
 import type { Post } from '@/types/wordpress';
 
 type PostCardProps = {
@@ -13,7 +13,7 @@ type PostCardProps = {
 };
 
 export default function PostCard({ post, onPress, onTagPress }: PostCardProps) {
-  const language = getDeviceLanguage();
+  const language = useAppLanguage();
   const { fontScale } = useSettings();
   const cardColor = useThemeColor({}, 'card');
   const mutedColor = useThemeColor({}, 'muted');
